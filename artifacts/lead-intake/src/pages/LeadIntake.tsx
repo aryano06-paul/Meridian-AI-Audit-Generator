@@ -186,9 +186,10 @@ export default function LeadIntake() {
         <section className="min-h-[100dvh] flex flex-col items-center justify-center px-6 text-center relative">
           <div className="w-[52px] h-[52px] rounded-[14px] border border-primary/40 flex items-center justify-center mb-8 shadow-[0_0_30px_rgba(139,92,246,0.35)]"
             style={{ animation: "float 4s ease-in-out infinite" }}>
-            <span className="font-serif text-2xl italic text-primary">S</span>
+            <span className="font-serif text-2xl italic text-primary">M</span>
           </div>
-          <span className="text-[11px] tracking-[4px] text-primary uppercase mb-6">SimplifIQ · AI Audit</span>
+          <span className="text-[11px] tracking-[4px] text-primary uppercase mb-6">Meridian · AI Audit</span>
+
           <h1 className="font-serif italic text-[clamp(38px,6.5vw,88px)] leading-[1.1] mb-6 max-w-4xl"
             style={{ animation: "fadeUp 0.9s ease both" }}>
             Discover how your business can be{" "}

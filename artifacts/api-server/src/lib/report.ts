@@ -26,7 +26,7 @@ async function scrapeWebsite(url: string): Promise<CompanyData> {
     const res = await fetch(normalised, {
       headers: {
         "User-Agent":
-          "Mozilla/5.0 (compatible; SimplifIQ-Bot/1.0; +https://simplifiq.ai)",
+          "Mozilla/5.0 (compatible; Meridian-Bot/1.0; +https://meridian.ai)",
       },
       signal: AbortSignal.timeout(8000),
     });
@@ -79,7 +79,7 @@ export async function generateAIReport(
 ): Promise<string> {
   const systemPrompt = `You are a senior business analyst and AI strategy consultant at a top-tier consulting firm specializing in AI transformation for mid-market and enterprise businesses. 
 
-Your task: Write a deeply personalized AI Opportunity Audit for a specific company and prospect. This report will be the very first impression they receive from SimplifIQ — it must be exceptionally polished, credible, and specific.
+Your task: Write a deeply personalized AI Opportunity Audit for a specific company and prospect. This report will be the very first impression they receive from Meridian — it must be exceptionally polished, credible, and specific.
 
 REPORT FORMAT — Output structured Markdown with EXACTLY these sections (use the exact headers below):
 

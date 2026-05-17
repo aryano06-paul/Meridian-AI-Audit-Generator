@@ -14,7 +14,7 @@ export async function sendReportEmail(
 ): Promise<void> {
   const resendKey = process.env.RESEND_API_KEY;
   const fromEmail = process.env.FROM_EMAIL;
-  const fromName = process.env.FROM_NAME || "SimplifIQ AI";
+  const fromName = process.env.FROM_NAME || "Meridian AI";
 
   if (!resendKey || !fromEmail) {
     logger.warn(
@@ -115,13 +115,13 @@ export async function sendReportEmail(
 <body>
 <div class="wrapper">
   <div class="header">
-    <div class="header-badge">SimplifIQ · AI Audit</div>
+    <div class="header-badge">Meridian · AI Audit</div>
     <div class="header-title">Your AI Opportunity Report is Ready</div>
     <div class="header-subtitle">${lead.company} · Personalized Audit</div>
   </div>
   <div class="body">
     <div class="greeting">Hi ${lead.name},</div>
-    <p class="para">Thank you for your interest in SimplifIQ. Based on your submission, we've prepared a personalized AI Opportunity Audit for <strong>${lead.company}</strong> — tailored specifically to your industry, role, and challenges.</p>
+    <p class="para">Thank you for your interest in Meridian. Based on your submission, we've prepared a personalized AI Opportunity Audit for <strong>${lead.company}</strong> — tailored specifically to your industry, role, and challenges.</p>
     <div class="what-inside">
       <div class="what-inside-title">What's inside your report</div>
       <ul>
@@ -135,12 +135,12 @@ export async function sendReportEmail(
     </div>
     <p class="para">Your full report is attached to this email as a PDF. We recommend reviewing the Key AI Opportunities and Quick Wins sections first — those are where we see the most immediate value for businesses in your position.</p>
     <div class="cta-wrapper">
-      <a class="cta-button" href="mailto:hello@simplifiq.ai?subject=Strategy Call — ${lead.company}">Book a Strategy Call</a>
+      <a class="cta-button" href="mailto:hello@meridian.ai?subject=Strategy Call — ${lead.company}">Book a Strategy Call</a>
     </div>
     <p class="para">If you have any questions about the findings, reply to this email and a member of our team will get back to you within one business day.</p>
   </div>
   <div class="footer">
-    SimplifIQ AI &nbsp;·&nbsp; Confidential &nbsp;·&nbsp; Generated automatically
+    Meridian AI &nbsp;·&nbsp; Confidential &nbsp;·&nbsp; Generated automatically
   </div>
 </div>
 </body>

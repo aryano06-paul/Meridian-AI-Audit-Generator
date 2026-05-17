@@ -1,6 +1,6 @@
-# SimplifIQ Lead Intake Automation
+# Meridian Lead Intake Automation
 
-An end-to-end automated lead intake pipeline for SimplifIQ AI. When a prospect submits the form, the system automatically enriches their company data, generates a personalized AI audit report using Claude, converts it to a branded PDF, and emails it to the prospect — all without human intervention.
+An end-to-end automated lead intake pipeline for Meridian AI. When a prospect submits the form, the system automatically enriches their company data, generates a personalized AI audit report using Claude, converts it to a branded PDF, and emails it to the prospect — all without human intervention.
 
 ## Run & Operate
 
@@ -17,7 +17,7 @@ An end-to-end automated lead intake pipeline for SimplifIQ AI. When a prospect s
 - `AI_INTEGRATIONS_ANTHROPIC_BASE_URL` + `AI_INTEGRATIONS_ANTHROPIC_API_KEY` — auto-provisioned by Replit AI Integration (free, no user key needed)
 - `RESEND_API_KEY` — Resend email API key (free tier at resend.com, 3000 emails/month)
 - `FROM_EMAIL` — Verified sender email address in Resend
-- `FROM_NAME` — (optional) Sender display name, defaults to "SimplifIQ AI"
+- `FROM_NAME` — (optional) Sender display name, defaults to "Meridian AI"
 
 ## Stack
 
@@ -58,7 +58,7 @@ An end-to-end automated lead intake pipeline for SimplifIQ AI. When a prospect s
 - Interactive form with full validation — can't submit until all 7 fields are valid
 - Real-time pipeline progress view with step-by-step status polling
 - AI-generated personalized audit report (Executive Summary, Company Snapshot, Key AI Opportunities, Quick Wins, Risk & Readiness, Next Steps & ROI)
-- Branded PDF with dark gradient cover page, company name, date, and SimplifIQ branding
+- Branded PDF with dark gradient cover page, company name, date, and Meridian branding
 - In-browser PDF viewer + download button on completion screen
 - Email delivery of the PDF to the prospect (when Resend is configured)
 
@@ -78,4 +78,4 @@ An end-to-end automated lead intake pipeline for SimplifIQ AI. When a prospect s
 ## Pointers
 
 - See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details
-- SimplifIQ Assessment PDF is at `attached_assets/SimplifIQ_Assessment_1779057650015.pdf`
+- Meridian Assessment PDF is at `attached_assets/Meridian_Assessment_1779057650015.pdf`

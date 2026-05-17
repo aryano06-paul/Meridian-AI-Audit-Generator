@@ -64,7 +64,7 @@ function exportCsv(leads: LeadSummary[]) {
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = `simplifiq_leads_${new Date().toISOString().slice(0, 10)}.csv`;
+  a.download = `meridian_leads_${new Date().toISOString().slice(0, 10)}.csv`;
   a.click();
   URL.revokeObjectURL(url);
 }
@@ -97,10 +97,10 @@ export default function AdminDashboard() {
       <header className="border-b border-white/8 px-6 py-4 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <div className="w-8 h-8 rounded-lg bg-violet-600 flex items-center justify-center text-sm font-bold text-white">
-            S
+            M
           </div>
           <div>
-            <h1 className="text-sm font-semibold text-white">SimplifIQ</h1>
+            <h1 className="text-sm font-semibold text-white">Meridian</h1>
             <p className="text-xs text-slate-400">Leads Dashboard</p>
           </div>
         </div>
