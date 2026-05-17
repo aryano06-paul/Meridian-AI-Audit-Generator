@@ -3,13 +3,15 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: SimplifIQ Lead Intake Automation API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: leads
+    description: Lead intake and processing
 paths:
   /healthz:
     get:
@@ -24,6 +26,89 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /leads:
+    post:
+      operationId: submitLead
+      tags: [leads]
+      summary: Submit a lead for processing
+      description: Captures lead info, starts async pipeline (enrich → AI report → PDF → email)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LeadInput"
+      responses:
+        "202":
+          description: Lead accepted, processing started
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LeadJob"
+        "400":
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /leads/{jobId}/status:
+    get:
+      operationId: getLeadStatus
+      tags: [leads]
+      summary: Get the status of a lead pipeline job
+      parameters:
+        - name: jobId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Current job state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LeadJobStatus"
+        "404":
+          description: Job not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /leads/{jobId}/report:
+    get:
+      operationId: getLeadReport
+      tags: [leads]
+      summary: Get the generated PDF report for a completed job
+      parameters:
+        - name: jobId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: PDF report as base64 + metadata
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LeadReport"
+        "404":
+          description: Job or report not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "409":
+          description: Report not ready yet
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +119,99 @@ components:
       required:
         - status
 
+    LeadInput:
+      type: object
+      required:
+        - name
+        - email
+        - company
+        - website
+        - industry
+        - role
+        - painPoints
+      properties:
+        name:
+          type: string
+          minLength: 2
+          description: Full name of the prospect
+        email:
+          type: string
+          format: email
+          description: Business email address
+        company:
+          type: string
+          minLength: 1
+          description: Company name
+        website:
+          type: string
+          description: Company website URL
+        industry:
+          type: string
+          minLength: 1
+          description: Industry or sector
+        role:
+          type: string
+          minLength: 1
+          description: Job title or role
+        painPoints:
+          type: string
+          minLength: 10
+          description: Key business challenges and pain points
+
+    LeadJob:
+      type: object
+      required:
+        - jobId
+        - status
+      properties:
+        jobId:
+          type: string
+        status:
+          type: string
+          enum: [queued, running, done, error]
+
+    LeadJobStatus:
+      type: object
+      required:
+        - jobId
+        - status
+        - step
+      properties:
+        jobId:
+          type: string
+        status:
+          type: string
+          enum: [queued, running, done, error]
+        step:
+          type: string
+          description: Current pipeline stage name
+        error:
+          type: ["string", "null"]
+          description: Error message if status is error
+
+    LeadReport:
+      type: object
+      required:
+        - jobId
+        - pdfBase64
+        - filename
+        - company
+      properties:
+        jobId:
+          type: string
+        pdfBase64:
+          type: string
+          description: Base64-encoded PDF content
+        filename:
+          type: string
+          description: Suggested filename for download
+        company:
+          type: string
+
+    ErrorResponse:
+      type: object
+      required:
+        - error
+      properties:
+        error:
+          type: string

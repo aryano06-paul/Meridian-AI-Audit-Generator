@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "SimplifIQ Lead Intake"
+version = "1.0.0"
+id = "artifacts/lead-intake"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21237
+
+[services.development]
+run = "pnpm --filter @workspace/lead-intake run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/lead-intake", "run", "build" ]
+publicDir = "artifacts/lead-intake/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21237"
+BASE_PATH = "/"
