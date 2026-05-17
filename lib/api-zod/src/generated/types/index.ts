@@ -13,4 +13,8 @@ export * from './leadJob';
 export * from './leadJobStatus';
 export * from './leadJobStatusProperty';
 export * from './leadJobStatusStatus';
+export * from './leadListResponse';
 export * from './leadReport';
+export * from './leadSummary';
+export * from './leadSummaryStatus';
+export * from './listLeadsParams';

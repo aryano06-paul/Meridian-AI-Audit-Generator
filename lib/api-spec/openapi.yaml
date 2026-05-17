@@ -53,6 +53,32 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
 
+  /admin/leads:
+    get:
+      operationId: listLeads
+      tags: [leads]
+      summary: List all submitted leads (admin dashboard)
+      parameters:
+        - name: page
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 50
+      responses:
+        "200":
+          description: Paginated list of leads
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LeadListResponse"
+
   /leads/{jobId}/status:
     get:
       operationId: getLeadStatus
@@ -207,6 +233,65 @@ components:
           description: Suggested filename for download
         company:
           type: string
+
+    LeadSummary:
+      type: object
+      required:
+        - jobId
+        - name
+        - email
+        - company
+        - industry
+        - role
+        - status
+        - step
+        - createdAt
+      properties:
+        jobId:
+          type: string
+        name:
+          type: string
+        email:
+          type: string
+        company:
+          type: string
+        website:
+          type: string
+        industry:
+          type: string
+        role:
+          type: string
+        painPoints:
+          type: string
+        status:
+          type: string
+          enum: [queued, running, done, error]
+        step:
+          type: string
+        error:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+          format: date-time
+
+    LeadListResponse:
+      type: object
+      required:
+        - leads
+        - total
+        - page
+        - limit
+      properties:
+        leads:
+          type: array
+          items:
+            $ref: "#/components/schemas/LeadSummary"
+        total:
+          type: integer
+        page:
+          type: integer
+        limit:
+          type: integer
 
     ErrorResponse:
       type: object

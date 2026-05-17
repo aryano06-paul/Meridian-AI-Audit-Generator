@@ -87,7 +87,45 @@ export interface LeadReport {
   company: string;
 }
 
+export type LeadSummaryStatus = typeof LeadSummaryStatus[keyof typeof LeadSummaryStatus];
+
+
+export const LeadSummaryStatus = {
+  queued: 'queued',
+  running: 'running',
+  done: 'done',
+  error: 'error',
+} as const;
+
+export interface LeadSummary {
+  jobId: string;
+  name: string;
+  email: string;
+  company: string;
+  website?: string;
+  industry: string;
+  role: string;
+  painPoints?: string;
+  status: LeadSummaryStatus;
+  step: string;
+  /** @nullable */
+  error?: string | null;
+  createdAt: string;
+}
+
+export interface LeadListResponse {
+  leads: LeadSummary[];
+  total: number;
+  page: number;
+  limit: number;
+}
+
 export interface ErrorResponse {
   error: string;
 }
+
+export type ListLeadsParams = {
+page?: number;
+limit?: number;
+};
 

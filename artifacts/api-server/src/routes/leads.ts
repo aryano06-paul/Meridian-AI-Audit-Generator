@@ -1,12 +1,13 @@
 import { Router, type IRouter } from "express";
 import { db, leadsTable } from "@workspace/db";
-import { eq } from "drizzle-orm";
+import { eq, desc, count } from "drizzle-orm";
 import { randomUUID } from "crypto";
 import fs from "fs/promises";
 import {
   SubmitLeadBody,
   GetLeadStatusParams,
   GetLeadReportParams,
+  ListLeadsQueryParams,
 } from "@workspace/api-zod";
 import { runPipeline } from "../lib/pipeline";
 
@@ -116,6 +117,49 @@ router.get("/leads/:jobId/report", async (req, res): Promise<void> => {
     pdfBase64,
     filename,
     company: row.company,
+  });
+});
+
+// GET /admin/leads — list all leads for dashboard
+router.get("/admin/leads", async (req, res): Promise<void> => {
+  const parsed = ListLeadsQueryParams.safeParse(req.query);
+  if (!parsed.success) {
+    res.status(400).json({ error: parsed.error.message });
+    return;
+  }
+
+  const page = parsed.data.page ?? 1;
+  const limit = parsed.data.limit ?? 50;
+  const offset = (page - 1) * limit;
+
+  const [totalRow] = await db.select({ value: count() }).from(leadsTable);
+  const total = totalRow?.value ?? 0;
+
+  const rows = await db
+    .select()
+    .from(leadsTable)
+    .orderBy(desc(leadsTable.createdAt))
+    .limit(limit)
+    .offset(offset);
+
+  res.json({
+    leads: rows.map((r) => ({
+      jobId: r.jobId,
+      name: r.name,
+      email: r.email,
+      company: r.company,
+      website: r.website,
+      industry: r.industry,
+      role: r.role,
+      painPoints: r.painPoints,
+      status: r.status,
+      step: r.step,
+      error: r.error ?? null,
+      createdAt: r.createdAt.toISOString(),
+    })),
+    total,
+    page,
+    limit,
   });
 });
 

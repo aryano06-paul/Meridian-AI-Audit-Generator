@@ -42,6 +42,38 @@ export const SubmitLeadBody = zod.object({
 
 
 /**
+ * @summary List all submitted leads (admin dashboard)
+ */
+export const listLeadsQueryPageDefault = 1;
+export const listLeadsQueryLimitDefault = 50;
+
+export const ListLeadsQueryParams = zod.object({
+  "page": zod.coerce.number().default(listLeadsQueryPageDefault),
+  "limit": zod.coerce.number().default(listLeadsQueryLimitDefault)
+})
+
+export const ListLeadsResponse = zod.object({
+  "leads": zod.array(zod.object({
+  "jobId": zod.string(),
+  "name": zod.string(),
+  "email": zod.string(),
+  "company": zod.string(),
+  "website": zod.string().optional(),
+  "industry": zod.string(),
+  "role": zod.string(),
+  "painPoints": zod.string().optional(),
+  "status": zod.enum(['queued', 'running', 'done', 'error']),
+  "step": zod.string(),
+  "error": zod.string().nullish(),
+  "createdAt": zod.coerce.date()
+})),
+  "total": zod.number(),
+  "page": zod.number(),
+  "limit": zod.number()
+})
+
+
+/**
  * @summary Get the status of a lead pipeline job
  */
 export const GetLeadStatusParams = zod.object({
