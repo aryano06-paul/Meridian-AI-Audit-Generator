@@ -41,12 +41,12 @@ export async function generatePDF(
 <head>
 <meta charset="UTF-8">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap');
+  /* Using system fonts to avoid network dependency in PDF generation */
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
   body {
-    font-family: 'Inter', sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
     font-weight: 400;
     color: #1a1a2e;
     background: #ffffff;
@@ -112,7 +112,7 @@ export async function generatePDF(
     display: flex;
     align-items: center;
     justify-content: center;
-    font-family: 'Playfair Display', serif;
+    font-family: Georgia, 'Times New Roman', serif;
     font-size: 20px;
     color: rgba(139,92,246,0.9);
     font-weight: 700;
@@ -144,7 +144,7 @@ export async function generatePDF(
   }
 
   .cover-company {
-    font-family: 'Playfair Display', serif;
+    font-family: Georgia, 'Times New Roman', serif;
     font-size: 52px;
     font-weight: 700;
     color: #ffffff;
@@ -223,7 +223,7 @@ export async function generatePDF(
   }
 
   h1 {
-    font-family: 'Playfair Display', serif;
+    font-family: Georgia, 'Times New Roman', serif;
     font-size: 36px;
     font-weight: 700;
     color: #1a1a2e;
@@ -233,7 +233,7 @@ export async function generatePDF(
   }
 
   h2 {
-    font-family: 'Playfair Display', serif;
+    font-family: Georgia, 'Times New Roman', serif;
     font-size: 22px;
     font-weight: 700;
     color: #302b63;
@@ -255,7 +255,7 @@ export async function generatePDF(
   }
 
   h3 {
-    font-family: 'Inter', sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
     font-size: 15px;
     font-weight: 600;
     color: #302b63;
@@ -434,7 +434,7 @@ export async function generatePDF(
       ],
     });
     const page = await browser.newPage();
-    await page.setContent(html, { waitUntil: "networkidle0", timeout: 30000 });
+    await page.setContent(html, { waitUntil: "domcontentloaded", timeout: 15000 });
     await page.pdf({
       path: outputPath,
       format: "A4",
