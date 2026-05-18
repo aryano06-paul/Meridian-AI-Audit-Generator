@@ -1,4 +1,5 @@
 import puppeteer from "puppeteer";
+import { execSync } from "child_process";
 import { marked } from "marked";
 import path from "path";
 import fs from "fs/promises";
@@ -422,15 +423,38 @@ export async function generatePDF(
 </body>
 </html>`;
 
+  // Resolve Chrome executable — prefer the puppeteer-managed binary
+  let executablePath: string | undefined;
+  try {
+    executablePath = puppeteer.executablePath();
+  } catch {
+    // Fall back to common system paths
+    const candidates = [
+      "/usr/bin/chromium",
+      "/usr/bin/chromium-browser",
+      "/usr/bin/google-chrome",
+      "/usr/bin/google-chrome-stable",
+    ];
+    for (const p of candidates) {
+      try {
+        execSync(`test -x "${p}"`);
+        executablePath = p;
+        break;
+      } catch { /* try next */ }
+    }
+  }
+
   let browser;
   try {
     browser = await puppeteer.launch({
       headless: true,
+      executablePath,
       args: [
         "--no-sandbox",
         "--disable-setuid-sandbox",
         "--disable-dev-shm-usage",
         "--disable-gpu",
+        "--disable-software-rasterizer",
       ],
     });
     const page = await browser.newPage();
