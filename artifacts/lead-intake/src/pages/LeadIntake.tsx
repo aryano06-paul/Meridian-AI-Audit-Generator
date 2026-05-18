@@ -273,12 +273,20 @@ export default function LeadIntake() {
             </div>
             <div className="mt-4">{renderInput("painPoints", "Pain Points & Challenges", "textarea")}</div>
             <div className="mt-12">
-              <button
-                type="submit" disabled={!isValid}
-                className={`bg-gradient-to-r from-primary to-primary/80 text-white font-medium text-[14px] h-[48px] px-[28px] rounded-full transition-all duration-300 ${!isValid ? "opacity-40 cursor-not-allowed" : "hover:shadow-[0_0_25px_rgba(30,41,59,0.18)] hover:scale-105 cursor-pointer"}`}
-              >
-                Generate My AI Audit →
-              </button>
+              <div className="relative inline-block group">
+                <button
+                  type="submit" disabled={!isValid}
+                  className={`bg-gradient-to-r from-primary to-primary/80 text-white font-medium text-[14px] h-[48px] px-[28px] rounded-full transition-all duration-300 ${!isValid ? "opacity-40 cursor-not-allowed" : "hover:shadow-[0_0_25px_rgba(30,41,59,0.18)] hover:scale-105 cursor-pointer"}`}
+                >
+                  Generate My AI Audit →
+                </button>
+                {!isValid && (
+                  <div className="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-3 px-4 py-2 rounded-lg bg-[#1E293B] text-white text-[12px] font-medium whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-200 shadow-lg">
+                    Please fill in the required details to move ahead
+                    <div className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-[#1E293B]" />
+                  </div>
+                )}
+              </div>
             </div>
           </form>
         </div>
