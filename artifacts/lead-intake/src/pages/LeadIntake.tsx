@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, FormEvent } from "react";
 import { z } from "zod";
 import { BackgroundLayer } from "@/components/BackgroundLayer";
-import { useSubmitLead, useGetLeadStatus, useGetLeadReport } from "@workspace/api-client-react";
+import { useSubmitLead, useGetLeadStatus, useGetLeadReport, getGetLeadStatusQueryKey, getGetLeadReportQueryKey } from "@workspace/api-client-react";
 import { Loader2, CheckCircle2, XCircle, Download, Maximize2 } from "lucide-react";
 
 type Phase = "landing" | "form" | "processing" | "done";
@@ -92,6 +92,7 @@ export default function LeadIntake() {
 
   const { data: statusData, isError: statusIsError } = useGetLeadStatus(jobId || "", {
     query: {
+      queryKey: getGetLeadStatusQueryKey(jobId || ""),
       enabled: phase === "processing" && !!jobId,
       refetchInterval: q => {
         const s = q.state.data?.status;
@@ -101,7 +102,7 @@ export default function LeadIntake() {
   });
 
   const { data: reportData } = useGetLeadReport(jobId || "", {
-    query: { enabled: phase === "done" && !!jobId },
+    query: { queryKey: getGetLeadReportQueryKey(jobId || ""), enabled: phase === "done" && !!jobId },
   });
 
   useEffect(() => {
@@ -109,6 +110,7 @@ export default function LeadIntake() {
       const t = setTimeout(() => setPhase("done"), 1000);
       return () => clearTimeout(t);
     }
+    return undefined;
   }, [phase, statusData]);
 
   useEffect(() => {
@@ -121,6 +123,7 @@ export default function LeadIntake() {
       }, 2000);
       return () => clearInterval(iv);
     }
+    return undefined;
   }, [phase, jobId, statusIsError]);
 
   const handleSubmit = (e: FormEvent) => {
