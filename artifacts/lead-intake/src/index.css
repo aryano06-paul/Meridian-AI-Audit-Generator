@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 @import "tw-animate-css";
 @plugin "@tailwindcss/typography";
@@ -114,7 +114,7 @@
   --chart-4: 30 70% 45%;
   --chart-5: 0 0% 20%;
 
-  --app-font-sans: 'DM Sans', sans-serif;
+  --app-font-sans: 'Space Grotesk', sans-serif;
   --app-font-serif: 'Instrument Serif', serif;
   --app-font-mono: Menlo, monospace;
   --radius: .5rem; /* 8px */
