@@ -149,7 +149,7 @@ export default function LeadIntake() {
         </label>
         {type === "textarea" ? (
           <textarea
-            className={`w-full bg-transparent border-0 border-b ${isFocused ? "border-primary" : "border-white/10"} rounded-none px-0 py-3 text-[15px] focus:ring-0 focus:outline-none transition-colors resize-none`}
+            className={`w-full bg-transparent border-0 border-b ${isFocused ? "border-primary" : "border-black/10"} rounded-none px-0 py-3 text-[15px] focus:ring-0 focus:outline-none transition-colors resize-none`}
             rows={4} value={formData[field]}
             onChange={e => setFormData(p => ({ ...p, [field]: e.target.value }))}
             onFocus={() => setFocusedField(field)} onBlur={() => { setTouched(p => ({ ...p, [field]: true })); setFocusedField(null); }}
@@ -157,13 +157,13 @@ export default function LeadIntake() {
         ) : (
           <input
             type={type}
-            className={`w-full bg-transparent border-0 border-b ${isFocused ? "border-primary" : "border-white/10"} rounded-none px-0 py-3 text-[15px] focus:ring-0 focus:outline-none transition-colors`}
+            className={`w-full bg-transparent border-0 border-b ${isFocused ? "border-primary" : "border-black/10"} rounded-none px-0 py-3 text-[15px] focus:ring-0 focus:outline-none transition-colors`}
             value={formData[field]}
             onChange={e => setFormData(p => ({ ...p, [field]: e.target.value }))}
             onFocus={() => setFocusedField(field)} onBlur={() => { setTouched(p => ({ ...p, [field]: true })); setFocusedField(null); }}
           />
         )}
-        {isTouched && error && <p className="text-pink-400 text-[11px] mt-1.5 absolute -bottom-5">{error}</p>}
+        {isTouched && error && <p className="text-red-500 text-[11px] mt-1.5 absolute -bottom-5">{error}</p>}
       </div>
     );
   };
@@ -184,7 +184,7 @@ export default function LeadIntake() {
 
         {/* HERO */}
         <section className="min-h-[100dvh] flex flex-col items-center justify-center px-6 text-center relative">
-          <div className="w-[52px] h-[52px] rounded-[14px] border border-primary/40 flex items-center justify-center mb-8 shadow-[0_0_30px_rgba(139,92,246,0.35)]"
+          <div className="w-[52px] h-[52px] rounded-[14px] border border-primary/40 flex items-center justify-center mb-8 shadow-[0_0_30px_rgba(196,150,26,0.35)]"
             style={{ animation: "float 4s ease-in-out infinite" }}>
             <span className="font-serif text-2xl italic text-primary">M</span>
           </div>
@@ -193,26 +193,26 @@ export default function LeadIntake() {
           <h1 className="font-serif italic text-[clamp(38px,6.5vw,88px)] leading-[1.1] mb-6 max-w-4xl"
             style={{ animation: "fadeUp 0.9s ease both" }}>
             Discover how your business can be{" "}
-            <span className="bg-gradient-to-r from-primary via-pink-400 to-blue-400 text-transparent bg-clip-text">
+            <span className="bg-gradient-to-r from-primary to-amber-500 text-transparent bg-clip-text">
               reimagined with AI.
             </span>
           </h1>
-          <p className="text-[16px] text-white/35 font-light mb-10 max-w-lg" style={{ animation: "fadeUp 0.9s 0.15s ease both" }}>
+          <p className="text-[16px] text-black/40 font-light mb-10 max-w-lg" style={{ animation: "fadeUp 0.9s 0.15s ease both" }}>
             We analyze your company and deliver a personalized AI Opportunity Audit — free, in minutes.
           </p>
           <div className="flex items-center gap-4 flex-wrap justify-center" style={{ animation: "fadeUp 0.9s 0.25s ease both" }}>
             <button
               onClick={() => setPhase("form")}
-              className="bg-gradient-to-r from-primary to-primary/80 hover:from-primary/90 hover:to-primary text-white font-medium text-[14px] h-[48px] px-[28px] rounded-full transition-all duration-300 hover:shadow-[0_0_30px_rgba(139,92,246,0.6)] hover:scale-105"
+              className="bg-gradient-to-r from-primary to-primary/80 hover:from-primary/90 hover:to-primary text-white font-medium text-[14px] h-[48px] px-[28px] rounded-full transition-all duration-300 hover:shadow-[0_0_30px_rgba(196,150,26,0.6)] hover:scale-105"
             >
               Get Your Free Audit →
             </button>
-            <a href="/admin" className="text-[13px] text-white/30 hover:text-white/60 transition-colors">
+            <a href="/admin" className="text-[13px] text-black/30 hover:text-black/70 transition-colors">
               View Dashboard ↗
             </a>
           </div>
           {/* Scroll cue */}
-          <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/25"
+          <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-black/20"
             style={{ animation: "bounce 2s ease-in-out infinite" }}>
             <span className="text-[10px] tracking-[3px] uppercase">Scroll</span>
             <svg width="16" height="20" viewBox="0 0 16 20" fill="none">
@@ -222,7 +222,7 @@ export default function LeadIntake() {
         </section>
 
         {/* MARQUEE STRIP */}
-        <section className="border-y border-white/[0.06] py-4 overflow-hidden">
+        <section className="border-y border-black/[0.06] py-4 overflow-hidden">
           <div className="flex gap-12 whitespace-nowrap" style={{ animation: "marquee 28s linear infinite" }}>
             {[
               "Executive Summary", "Company Snapshot", "AI Opportunities", "Quick Wins",
@@ -230,7 +230,7 @@ export default function LeadIntake() {
               "Executive Summary", "Company Snapshot", "AI Opportunities", "Quick Wins",
               "Risk Assessment", "ROI Projection", "90-Day Roadmap", "Implementation Plan",
             ].map((t, i) => (
-              <span key={i} className="text-[11px] tracking-[3px] uppercase text-white/20 flex items-center gap-12">
+              <span key={i} className="text-[11px] tracking-[3px] uppercase text-black/20 flex items-center gap-12">
                 {t}
                 <span className="text-primary/40">✦</span>
               </span>
@@ -255,12 +255,12 @@ export default function LeadIntake() {
       <div className={`absolute inset-0 overflow-y-auto transition-all duration-700 ${phase === "form" ? "opacity-100 z-10 translate-y-0" : "opacity-0 pointer-events-none -z-10 translate-y-8"}`}>
         <div className="min-h-full flex flex-col pt-12 pb-24 px-6 sm:px-12 max-w-3xl mx-auto">
           <button onClick={() => setPhase("landing")}
-            className="self-start text-[11px] tracking-[2px] uppercase text-white/35 hover:text-white/70 transition-colors mb-16 flex items-center gap-2">
+            className="self-start text-[11px] tracking-[2px] uppercase text-black/40 hover:text-black/55 transition-colors mb-16 flex items-center gap-2">
             ← Back
           </button>
           <span className="text-[11px] tracking-[4px] text-primary uppercase mb-4">01 / Intake</span>
           <h2 className="font-serif text-5xl mb-12">
-            Tell us about <span className="italic text-white/70">your company</span>
+            Tell us about <span className="italic text-black/55">your company</span>
           </h2>
           <form onSubmit={handleSubmit} className="flex flex-col gap-4">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-2">
@@ -275,7 +275,7 @@ export default function LeadIntake() {
             <div className="mt-12">
               <button
                 type="submit" disabled={!isValid}
-                className={`bg-gradient-to-r from-primary to-primary/80 text-white font-medium text-[14px] h-[48px] px-[28px] rounded-full transition-all duration-300 ${!isValid ? "opacity-40 cursor-not-allowed" : "hover:shadow-[0_0_25px_rgba(139,92,246,0.5)] hover:scale-105 cursor-pointer"}`}
+                className={`bg-gradient-to-r from-primary to-primary/80 text-white font-medium text-[14px] h-[48px] px-[28px] rounded-full transition-all duration-300 ${!isValid ? "opacity-40 cursor-not-allowed" : "hover:shadow-[0_0_25px_rgba(196,150,26,0.5)] hover:scale-105 cursor-pointer"}`}
               >
                 Generate My AI Audit →
               </button>
@@ -289,40 +289,40 @@ export default function LeadIntake() {
         <div className="flex flex-col items-center w-full max-w-md">
           {/* Spinning rings */}
           <div className="relative w-[120px] h-[120px] flex items-center justify-center mb-10">
-            <div className="absolute w-[48px] h-[48px] rounded-full bg-gradient-to-r from-primary to-pink-500 blur-[10px] animate-pulse" />
+            <div className="absolute w-[48px] h-[48px] rounded-full bg-gradient-to-r from-primary to-amber-500 blur-[10px] animate-pulse" />
             <div className="absolute w-[72px] h-[72px] rounded-full border border-primary/30" style={{ animation: "spin 4s linear infinite" }} />
             <div className="absolute w-[96px] h-[96px] rounded-full border border-primary/20" style={{ animation: "spin 7s linear infinite reverse" }} />
             <div className="absolute w-[120px] h-[120px] rounded-full border border-primary/10" style={{ animation: "spin 11s linear infinite" }} />
-            <div className="absolute w-[8px] h-[8px] rounded-full bg-primary shadow-[0_0_12px_rgba(139,92,246,0.9)]" />
+            <div className="absolute w-[8px] h-[8px] rounded-full bg-primary shadow-[0_0_12px_rgba(196,150,26,0.9)]" />
           </div>
 
           <div className="text-center mb-8">
             <span className="text-[11px] tracking-[4px] text-primary uppercase mb-4 block">02 / Processing</span>
             <h2 className="font-serif text-4xl">
-              Building your audit <span className="italic text-white/70">in real-time</span>
+              Building your audit <span className="italic text-black/55">in real-time</span>
             </h2>
           </div>
 
           {/* Progress bar */}
           <div className="w-full mb-8">
             <div className="flex justify-between items-center mb-2">
-              <span className="text-[10px] tracking-[2px] text-white/30 uppercase">Progress</span>
+              <span className="text-[10px] tracking-[2px] text-black/30 uppercase">Progress</span>
               <span className="text-[11px] text-primary font-medium tabular-nums">{Math.round(progressPct)}%</span>
             </div>
-            <div className="w-full h-[3px] bg-white/[0.06] rounded-full overflow-hidden">
+            <div className="w-full h-[3px] bg-black/[0.06] rounded-full overflow-hidden">
               <div
                 className="h-full rounded-full transition-all duration-1000 ease-out"
                 style={{
                   width: `${progressPct}%`,
-                  background: "linear-gradient(90deg, #8b5cf6, #ec4899, #60a5fa)",
-                  boxShadow: "0 0 10px rgba(139,92,246,0.7)",
+                  background: "linear-gradient(90deg, #C4961A, #E8B84B, #B8760A)",
+                  boxShadow: "0 0 10px rgba(196,150,26,0.7)",
                 }}
               />
             </div>
           </div>
 
           {/* Steps list */}
-          <div className="w-full bg-white/[0.02] border border-white/[0.06] backdrop-blur-[20px] rounded-[20px] p-7 flex flex-col gap-5">
+          <div className="w-full bg-black/[0.02] border border-black/[0.06] backdrop-blur-[20px] rounded-[20px] p-7 flex flex-col gap-5">
             {STEPS.map((step, idx) => {
               let isActive = false, isDone = false, isError = false;
               if (jobId && !statusIsError) {
@@ -344,13 +344,13 @@ export default function LeadIntake() {
                 <div key={step.key} className="flex items-center gap-4">
                   <div className="w-6 h-6 flex items-center justify-center shrink-0">
                     {isDone ? <CheckCircle2 className="w-5 h-5 text-primary" />
-                      : isError ? <XCircle className="w-5 h-5 text-pink-500" />
+                      : isError ? <XCircle className="w-5 h-5 text-red-500" />
                       : isActive ? <Loader2 className="w-5 h-5 text-primary animate-spin" />
-                      : <div className="w-2 h-2 rounded-full bg-white/10" />}
+                      : <div className="w-2 h-2 rounded-full bg-black/[0.06]" />}
                   </div>
                   <div className={`flex flex-col transition-opacity duration-500 ${isActive ? "opacity-100" : isDone ? "opacity-60" : "opacity-25"}`}>
                     <span className="text-[14px] font-medium">{step.label}</span>
-                    <span className="text-[12px] text-white/50">{step.desc}</span>
+                    <span className="text-[12px] text-black/50">{step.desc}</span>
                   </div>
                   {isActive && (
                     <div className="ml-auto flex gap-[3px] items-end">
@@ -366,16 +366,16 @@ export default function LeadIntake() {
 
             {statusData?.status === "error" && (
               <div className="mt-4 flex flex-col items-center text-center">
-                <p className="text-pink-500 text-[13px] mb-4">{statusData.error || "An error occurred during processing."}</p>
+                <p className="text-red-500 text-[13px] mb-4">{statusData.error || "An error occurred during processing."}</p>
                 <button onClick={() => setPhase("form")}
-                  className="text-[12px] uppercase tracking-wider border border-white/20 px-4 py-2 rounded hover:bg-white/5">
+                  className="text-[12px] uppercase tracking-wider border border-white/20 px-4 py-2 rounded hover:bg-black/[0.04]">
                   Try Again
                 </button>
               </div>
             )}
           </div>
 
-          <p className="text-[11px] text-white/20 mt-6 text-center">
+          <p className="text-[11px] text-black/20 mt-6 text-center">
             This usually takes 20–30 seconds · Please keep this tab open
           </p>
         </div>
@@ -384,34 +384,34 @@ export default function LeadIntake() {
       {/* ── DONE PHASE ── */}
       <div className={`absolute inset-0 overflow-y-auto transition-all duration-700 ${phase === "done" ? "opacity-100 z-10 translate-y-0" : "opacity-0 pointer-events-none -z-10 translate-y-8"}`}>
         <div className="min-h-full flex flex-col pt-16 pb-24 px-6 sm:px-12 max-w-4xl mx-auto items-center">
-          <div className="w-[80px] h-[80px] rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center mb-10 shadow-[0_0_40px_rgba(139,92,246,0.2)]"
+          <div className="w-[80px] h-[80px] rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center mb-10 shadow-[0_0_40px_rgba(196,150,26,0.2)]"
             style={{ animation: "float 4s ease-in-out infinite" }}>
             <span className="text-primary text-3xl">✦</span>
           </div>
           <span className="text-[11px] tracking-[4px] text-primary uppercase mb-4 text-center">03 / Delivered</span>
           <h2 className="font-serif text-5xl mb-6 text-center">
-            Your audit is on <span className="italic text-white/70">its way to you</span>
+            Your audit is on <span className="italic text-black/55">its way to you</span>
           </h2>
-          <p className="text-[15px] text-white/50 mb-12 text-center max-w-md">
+          <p className="text-[15px] text-black/50 mb-12 text-center max-w-md">
             We've sent your personalized AI Opportunity Audit to{" "}
-            <span className="text-white/90">{formData.email}</span>
+            <span className="text-gray-900">{formData.email}</span>
           </p>
-          <div className="w-full grid grid-cols-3 border-y border-white/10 mb-12">
+          <div className="w-full grid grid-cols-3 border-y border-black/10 mb-12">
             {[
               { val: "6", label: "Stages run" },
               { val: "AI", label: "Generated" },
               { val: "PDF", label: "Delivered" },
             ].map(({ val, label }) => (
-              <div key={label} className="flex flex-col items-center justify-center py-6 [&:not(:last-child)]:border-r border-white/10">
+              <div key={label} className="flex flex-col items-center justify-center py-6 [&:not(:last-child)]:border-r border-black/10">
                 <span className="font-serif text-3xl text-primary mb-1">{val}</span>
-                <span className="text-[10px] uppercase tracking-widest text-white/30">{label}</span>
+                <span className="text-[10px] uppercase tracking-widest text-black/30">{label}</span>
               </div>
             ))}
           </div>
           {reportData?.pdfBase64 && (
             <div className="w-full flex flex-col gap-4 mb-16">
               <div className="flex justify-between items-end">
-                <span className="text-[12px] uppercase tracking-[2px] text-white/50">Preview</span>
+                <span className="text-[12px] uppercase tracking-[2px] text-black/50">Preview</span>
                 <div className="flex gap-4">
                   <a href={`data:application/pdf;base64,${reportData.pdfBase64}`}
                     download={reportData.filename || "AI-Audit.pdf"}
@@ -426,11 +426,11 @@ export default function LeadIntake() {
                 </div>
               </div>
               <iframe src={`data:application/pdf;base64,${reportData.pdfBase64}`}
-                className="w-full h-[700px] rounded-[12px] border border-primary/15 bg-white/5"
+                className="w-full h-[700px] rounded-[12px] border border-primary/15 bg-black/[0.04]"
                 title="AI Audit Report" />
             </div>
           )}
-          <button onClick={resetState} className="text-[13px] text-white/50 hover:text-white/90 transition-colors">
+          <button onClick={resetState} className="text-[13px] text-black/50 hover:text-gray-900 transition-colors">
             Submit another audit →
           </button>
         </div>
@@ -467,8 +467,8 @@ export default function LeadIntake() {
           to   { opacity: 1; transform: translateX(0); }
         }
         @keyframes glowPulse {
-          0%, 100% { box-shadow: 0 0 20px rgba(139,92,246,0.15); }
-          50%       { box-shadow: 0 0 40px rgba(139,92,246,0.35); }
+          0%, 100% { box-shadow: 0 0 20px rgba(196,150,26,0.15); }
+          50%       { box-shadow: 0 0 40px rgba(196,150,26,0.35); }
         }
         @keyframes lineGrow {
           from { transform: scaleX(0); }
@@ -484,12 +484,12 @@ export default function LeadIntake() {
 
 // ── Section: What You Get ────────────────────────────────────────────────────
 const FEATURES = [
-  { icon: "◎", title: "Executive Summary", desc: "High-level overview of your AI transformation potential with key findings and recommended priorities.", color: "rgba(139,92,246,0.8)" },
-  { icon: "◉", title: "Company Snapshot", desc: "Deep analysis of your current digital maturity, tech stack assessment, and competitive positioning.", color: "rgba(236,72,153,0.8)" },
-  { icon: "⬡", title: "AI Opportunities", desc: "3–5 ranked, high-impact AI initiatives specific to your industry, role, and stated pain points.", color: "rgba(59,130,246,0.8)" },
-  { icon: "◈", title: "Quick Wins", desc: "30–60 day implementation roadmap with concrete steps your team can execute immediately.", color: "rgba(16,185,129,0.8)" },
-  { icon: "◫", title: "Risk Assessment", desc: "Honest readiness rating covering infrastructure gaps, data quality, and adoption barriers.", color: "rgba(245,158,11,0.8)" },
-  { icon: "◬", title: "ROI Projection", desc: "Clear 90-day milestone plan with quantified ROI estimates and measurable success metrics.", color: "rgba(239,68,68,0.8)" },
+  { icon: "◎", title: "Executive Summary", desc: "High-level overview of your AI transformation potential with key findings and recommended priorities.", color: "rgba(196,150,26,0.8)" },
+  { icon: "◉", title: "Company Snapshot", desc: "Deep analysis of your current digital maturity, tech stack assessment, and competitive positioning.", color: "rgba(180,130,20,0.8)" },
+  { icon: "⬡", title: "AI Opportunities", desc: "3–5 ranked, high-impact AI initiatives specific to your industry, role, and stated pain points.", color: "rgba(30,30,30,0.7)" },
+  { icon: "◈", title: "Quick Wins", desc: "30–60 day implementation roadmap with concrete steps your team can execute immediately.", color: "rgba(30,160,80,0.8)" },
+  { icon: "◫", title: "Risk Assessment", desc: "Honest readiness rating covering infrastructure gaps, data quality, and adoption barriers.", color: "rgba(196,150,26,0.8)" },
+  { icon: "◬", title: "ROI Projection", desc: "Clear 90-day milestone plan with quantified ROI estimates and measurable success metrics.", color: "rgba(200,40,40,0.8)" },
 ];
 
 function WhatYouGetSection({ onStart }: { onStart: () => void }) {
@@ -500,7 +500,7 @@ function WhatYouGetSection({ onStart }: { onStart: () => void }) {
         <span className="text-[10px] tracking-[4px] text-primary uppercase mb-4 block">What's Inside</span>
         <h2 className="font-serif italic text-[clamp(32px,4vw,56px)] leading-[1.15]">
           Your complete AI intelligence<br />
-          <span className="bg-gradient-to-r from-primary to-pink-400 text-transparent bg-clip-text">report — six sections deep.</span>
+          <span className="bg-gradient-to-r from-primary to-amber-500 text-transparent bg-clip-text">report — six sections deep.</span>
         </h2>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -510,7 +510,7 @@ function WhatYouGetSection({ onStart }: { onStart: () => void }) {
       </div>
       <div className={`flex justify-center mt-16 transition-all duration-700 delay-500 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
         <button onClick={onStart}
-          className="border border-primary/30 hover:border-primary/60 text-primary hover:text-white text-[13px] uppercase tracking-[2px] h-[44px] px-[24px] rounded-full transition-all duration-300 hover:bg-primary/10 hover:shadow-[0_0_20px_rgba(139,92,246,0.3)]">
+          className="border border-primary/40 hover:border-primary/70 text-primary hover:text-white text-[13px] uppercase tracking-[2px] h-[44px] px-[24px] rounded-full transition-all duration-300 hover:bg-primary hover:shadow-[0_0_20px_rgba(196,150,26,0.3)]">
           Generate Mine Now →
         </button>
       </div>
@@ -524,7 +524,7 @@ function FeatureCard({ feature, delay, visible }: { feature: typeof FEATURES[0];
     <div
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className="relative rounded-[18px] border border-white/[0.07] bg-white/[0.025] p-7 cursor-default transition-all duration-500 overflow-hidden group"
+      className="relative rounded-[18px] border border-black/[0.07] bg-black/[0.025] p-7 cursor-default transition-all duration-500 overflow-hidden group"
       style={{
         transitionDelay: `${delay}ms`,
         opacity: visible ? 1 : 0,
@@ -541,8 +541,8 @@ function FeatureCard({ feature, delay, visible }: { feature: typeof FEATURES[0];
         style={{ color: feature.color, textShadow: hovered ? `0 0 20px ${feature.color}` : "none" }}>
         {feature.icon}
       </div>
-      <h3 className="text-[15px] font-semibold text-white mb-2">{feature.title}</h3>
-      <p className="text-[13px] text-white/45 leading-relaxed">{feature.desc}</p>
+      <h3 className="text-[15px] font-semibold text-gray-900 mb-2">{feature.title}</h3>
+      <p className="text-[13px] text-black/45 leading-relaxed">{feature.desc}</p>
     </div>
   );
 }
@@ -557,7 +557,7 @@ const HOW_STEPS = [
 function HowItWorksSection() {
   const { ref, visible } = useReveal<HTMLDivElement>();
   return (
-    <section ref={ref} className="py-28 px-6 border-t border-white/[0.05]">
+    <section ref={ref} className="py-28 px-6 border-t border-black/[0.05]">
       <div className="max-w-5xl mx-auto">
         <div className={`text-center mb-20 transition-all duration-700 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
           <span className="text-[10px] tracking-[4px] text-primary uppercase mb-4 block">The Process</span>
@@ -568,7 +568,7 @@ function HowItWorksSection() {
           {/* Connecting line */}
           <div className="hidden md:block absolute top-[28px] left-[calc(16.67%+24px)] right-[calc(16.67%+24px)] h-[1px]"
             style={{
-              background: "linear-gradient(90deg, rgba(139,92,246,0.5), rgba(236,72,153,0.5), rgba(59,130,246,0.5))",
+              background: "linear-gradient(90deg, rgba(196,150,26,0.5), rgba(196,150,26,0.4), rgba(0,0,0,0.3))",
               transformOrigin: "left",
               animation: visible ? "lineGrow 1.2s 0.4s ease both" : "none",
               transform: visible ? "scaleX(1)" : "scaleX(0)",
@@ -578,14 +578,14 @@ function HowItWorksSection() {
             <div key={s.num}
               className="flex flex-col items-center text-center md:items-start md:text-left transition-all duration-700"
               style={{ transitionDelay: `${i * 150}ms`, opacity: visible ? 1 : 0, transform: visible ? "translateY(0)" : "translateY(32px)" }}>
-              <div className="w-[56px] h-[56px] rounded-full border border-primary/30 bg-primary/5 flex items-center justify-center mb-6 text-primary text-xl shadow-[0_0_20px_rgba(139,92,246,0.2)] shrink-0"
+              <div className="w-[56px] h-[56px] rounded-full border border-primary/30 bg-primary/5 flex items-center justify-center mb-6 text-primary text-xl shadow-[0_0_20px_rgba(196,150,26,0.2)] shrink-0"
                 style={{ animation: visible ? `glowPulse 3s ${i * 0.5}s ease-in-out infinite` : "none" }}>
                 {s.icon}
               </div>
               <span className="text-[10px] tracking-[3px] text-primary/60 uppercase mb-2">{s.num}</span>
-              <h3 className="font-serif text-2xl text-white mb-1">{s.title}</h3>
+              <h3 className="font-serif text-2xl text-gray-900 mb-1">{s.title}</h3>
               <span className="text-[11px] tracking-[2px] text-primary/70 uppercase mb-4">{s.sub}</span>
-              <p className="text-[13px] text-white/40 leading-relaxed max-w-[240px]">{s.desc}</p>
+              <p className="text-[13px] text-black/40 leading-relaxed max-w-[240px]">{s.desc}</p>
             </div>
           ))}
         </div>
@@ -605,18 +605,18 @@ const STATS = [
 function StatsSection() {
   const { ref, visible } = useReveal<HTMLDivElement>();
   return (
-    <section ref={ref} className="py-24 px-6 border-t border-white/[0.05]"
-      style={{ background: "radial-gradient(ellipse at center, rgba(139,92,246,0.04) 0%, transparent 70%)" }}>
+    <section ref={ref} className="py-24 px-6 border-t border-black/[0.05]"
+      style={{ background: "radial-gradient(ellipse at center, rgba(196,150,26,0.04) 0%, transparent 70%)" }}>
       <div className="max-w-4xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8">
         {STATS.map((s, i) => (
           <div key={s.label}
             className="flex flex-col items-center text-center transition-all duration-700"
             style={{ transitionDelay: `${i * 100}ms`, opacity: visible ? 1 : 0, transform: visible ? "translateY(0)" : "translateY(24px)" }}>
             <div className="font-serif text-[clamp(36px,5vw,56px)] text-transparent bg-clip-text mb-2"
-              style={{ backgroundImage: "linear-gradient(135deg, #a78bfa, #ec4899)" }}>
+              style={{ backgroundImage: "linear-gradient(135deg, #C4961A, #E8B84B)" }}>
               {visible ? <Counter to={s.to} suffix={s.suffix} /> : `0${s.suffix}`}
             </div>
-            <span className="text-[11px] text-white/35 tracking-wider leading-snug">{s.label}</span>
+            <span className="text-[11px] text-black/40 tracking-wider leading-snug">{s.label}</span>
           </div>
         ))}
       </div>
@@ -628,29 +628,29 @@ function StatsSection() {
 function BottomCTA({ onStart }: { onStart: () => void }) {
   const { ref, visible } = useReveal<HTMLDivElement>();
   return (
-    <section ref={ref} className="py-32 px-6 border-t border-white/[0.05]">
+    <section ref={ref} className="py-32 px-6 border-t border-black/[0.05]">
       <div className="max-w-3xl mx-auto flex flex-col items-center text-center"
         style={{ opacity: visible ? 1 : 0, transform: visible ? "translateY(0)" : "translateY(40px)", transition: "all 0.8s ease" }}>
-        <div className="w-[64px] h-[64px] rounded-[18px] border border-primary/30 bg-primary/5 flex items-center justify-center mb-8 shadow-[0_0_30px_rgba(139,92,246,0.2)]"
+        <div className="w-[64px] h-[64px] rounded-[18px] border border-primary/30 bg-primary/5 flex items-center justify-center mb-8 shadow-[0_0_30px_rgba(196,150,26,0.2)]"
           style={{ animation: "float 5s ease-in-out infinite" }}>
-          <span className="font-serif text-2xl italic text-primary">S</span>
+          <span className="font-serif text-2xl italic text-primary">M</span>
         </div>
         <h2 className="font-serif italic text-[clamp(32px,4.5vw,60px)] leading-[1.1] mb-6">
           Your AI opportunity<br />
-          <span className="bg-gradient-to-r from-primary via-pink-400 to-blue-400 text-transparent bg-clip-text">
+          <span className="bg-gradient-to-r from-primary to-amber-500 text-transparent bg-clip-text">
             is waiting.
           </span>
         </h2>
-        <p className="text-[15px] text-white/35 mb-10 max-w-md">
+        <p className="text-[15px] text-black/40 mb-10 max-w-md">
           No credit card. No commitment. Just a free, personalized AI audit delivered in under 60 seconds.
         </p>
         <button
           onClick={onStart}
-          className="bg-gradient-to-r from-primary to-pink-500 hover:from-primary/90 hover:to-pink-400 text-white font-medium text-[15px] h-[54px] px-[36px] rounded-full transition-all duration-300 hover:shadow-[0_0_40px_rgba(139,92,246,0.6)] hover:scale-105"
+          className="bg-gradient-to-r from-primary to-amber-500 hover:from-primary/90 hover:to-amber-500 text-white font-medium text-[15px] h-[54px] px-[36px] rounded-full transition-all duration-300 hover:shadow-[0_0_40px_rgba(196,150,26,0.6)] hover:scale-105"
         >
           Get Your Free Audit →
         </button>
-        <span className="text-[11px] text-white/20 mt-5">Takes about 30 seconds to fill out</span>
+        <span className="text-[11px] text-black/20 mt-5">Takes about 30 seconds to fill out</span>
       </div>
     </section>
   );
