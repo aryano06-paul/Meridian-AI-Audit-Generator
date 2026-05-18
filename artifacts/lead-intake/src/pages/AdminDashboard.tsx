@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 
 const STATUS_STYLES: Record<string, string> = {
   done: "bg-emerald-50 text-emerald-700 border border-emerald-200",
-  running: "bg-amber-50 text-amber-700 border border-amber-300",
+  running: "bg-[#FDF8EE] text-[#8B6914] border border-[#C9A96E]/40",
   queued: "bg-gray-100 text-gray-500 border border-gray-200",
   error: "bg-red-50 text-red-600 border border-red-200",
 };
@@ -15,7 +15,7 @@ function StatusBadge({ status }: { status: string }) {
       className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium ${STATUS_STYLES[status] ?? STATUS_STYLES.queued}`}
     >
       {status === "running" && (
-        <span className="inline-block w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" />
+        <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#C9A96E] animate-pulse" />
       )}
       {status}
     </span>
@@ -80,7 +80,7 @@ export default function AdminDashboard() {
       {/* Header */}
       <header className="border-b border-black/[0.06] bg-white px-6 py-4 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-lg bg-[#C4961A] flex items-center justify-center text-sm font-bold text-white font-serif italic">
+          <div className="w-8 h-8 rounded-lg bg-[#1E293B] flex items-center justify-center text-sm font-bold text-white font-serif italic">
             M
           </div>
           <div>
@@ -104,7 +104,7 @@ export default function AdminDashboard() {
           </button>
           <a
             href="/"
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-700 transition-colors"
+            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 transition-colors"
           >
             ← Back to Form
           </a>
@@ -176,7 +176,7 @@ export default function AdminDashboard() {
                   {leads.map((lead, i) => (
                     <tr
                       key={lead.jobId}
-                      className={`border-b border-black/[0.04] hover:bg-amber-50/40 transition-colors ${i % 2 === 0 ? "" : "bg-black/[0.01]"}`}
+                      className={`border-b border-black/[0.04] hover:bg-slate-50 transition-colors ${i % 2 === 0 ? "" : "bg-black/[0.01]"}`}
                     >
                       <td className="px-4 py-3 font-medium text-gray-900 whitespace-nowrap">{lead.name}</td>
                       <td className="px-4 py-3 text-gray-600 whitespace-nowrap">{lead.email}</td>

@@ -184,7 +184,7 @@ export default function LeadIntake() {
 
         {/* HERO */}
         <section className="min-h-[100dvh] flex flex-col items-center justify-center px-6 text-center relative">
-          <div className="w-[52px] h-[52px] rounded-[14px] border border-primary/40 flex items-center justify-center mb-8 shadow-[0_0_30px_rgba(196,150,26,0.35)]"
+          <div className="w-[52px] h-[52px] rounded-[14px] border border-primary/40 flex items-center justify-center mb-8 shadow-[0_0_30px_rgba(201,169,110,0.35)]"
             style={{ animation: "float 4s ease-in-out infinite" }}>
             <span className="font-serif text-2xl italic text-primary">M</span>
           </div>
@@ -193,7 +193,7 @@ export default function LeadIntake() {
           <h1 className="font-serif italic text-[clamp(38px,6.5vw,88px)] leading-[1.1] mb-6 max-w-4xl"
             style={{ animation: "fadeUp 0.9s ease both" }}>
             Discover how your business can be{" "}
-            <span className="bg-gradient-to-r from-primary to-amber-500 text-transparent bg-clip-text">
+            <span className="bg-gradient-to-r from-primary to-[#C9A96E] text-transparent bg-clip-text">
               reimagined with AI.
             </span>
           </h1>
@@ -203,7 +203,7 @@ export default function LeadIntake() {
           <div className="flex items-center gap-4 flex-wrap justify-center" style={{ animation: "fadeUp 0.9s 0.25s ease both" }}>
             <button
               onClick={() => setPhase("form")}
-              className="bg-gradient-to-r from-primary to-primary/80 hover:from-primary/90 hover:to-primary text-white font-medium text-[14px] h-[48px] px-[28px] rounded-full transition-all duration-300 hover:shadow-[0_0_30px_rgba(196,150,26,0.6)] hover:scale-105"
+              className="bg-gradient-to-r from-primary to-primary/80 hover:from-primary/90 hover:to-primary text-white font-medium text-[14px] h-[48px] px-[28px] rounded-full transition-all duration-300 hover:shadow-[0_0_30px_rgba(30,41,59,0.20)] hover:scale-105"
             >
               Get Your Free Audit →
             </button>
@@ -275,7 +275,7 @@ export default function LeadIntake() {
             <div className="mt-12">
               <button
                 type="submit" disabled={!isValid}
-                className={`bg-gradient-to-r from-primary to-primary/80 text-white font-medium text-[14px] h-[48px] px-[28px] rounded-full transition-all duration-300 ${!isValid ? "opacity-40 cursor-not-allowed" : "hover:shadow-[0_0_25px_rgba(196,150,26,0.5)] hover:scale-105 cursor-pointer"}`}
+                className={`bg-gradient-to-r from-primary to-primary/80 text-white font-medium text-[14px] h-[48px] px-[28px] rounded-full transition-all duration-300 ${!isValid ? "opacity-40 cursor-not-allowed" : "hover:shadow-[0_0_25px_rgba(30,41,59,0.18)] hover:scale-105 cursor-pointer"}`}
               >
                 Generate My AI Audit →
               </button>
@@ -289,11 +289,11 @@ export default function LeadIntake() {
         <div className="flex flex-col items-center w-full max-w-md">
           {/* Spinning rings */}
           <div className="relative w-[120px] h-[120px] flex items-center justify-center mb-10">
-            <div className="absolute w-[48px] h-[48px] rounded-full bg-gradient-to-r from-primary to-amber-500 blur-[10px] animate-pulse" />
+            <div className="absolute w-[48px] h-[48px] rounded-full bg-gradient-to-r from-primary to-[#C9A96E] blur-[10px] animate-pulse" />
             <div className="absolute w-[72px] h-[72px] rounded-full border border-primary/30" style={{ animation: "spin 4s linear infinite" }} />
             <div className="absolute w-[96px] h-[96px] rounded-full border border-primary/20" style={{ animation: "spin 7s linear infinite reverse" }} />
             <div className="absolute w-[120px] h-[120px] rounded-full border border-primary/10" style={{ animation: "spin 11s linear infinite" }} />
-            <div className="absolute w-[8px] h-[8px] rounded-full bg-primary shadow-[0_0_12px_rgba(196,150,26,0.9)]" />
+            <div className="absolute w-[8px] h-[8px] rounded-full bg-primary shadow-[0_0_12px_rgba(201,169,110,0.80)]" />
           </div>
 
           <div className="text-center mb-8">
@@ -314,8 +314,8 @@ export default function LeadIntake() {
                 className="h-full rounded-full transition-all duration-1000 ease-out"
                 style={{
                   width: `${progressPct}%`,
-                  background: "linear-gradient(90deg, #C4961A, #E8B84B, #B8760A)",
-                  boxShadow: "0 0 10px rgba(196,150,26,0.7)",
+                  background: "linear-gradient(90deg, #1E293B, #C9A96E)",
+                  boxShadow: "0 0 10px rgba(30,41,59,0.35)",
                 }}
               />
             </div>
@@ -384,7 +384,7 @@ export default function LeadIntake() {
       {/* ── DONE PHASE ── */}
       <div className={`absolute inset-0 overflow-y-auto transition-all duration-700 ${phase === "done" ? "opacity-100 z-10 translate-y-0" : "opacity-0 pointer-events-none -z-10 translate-y-8"}`}>
         <div className="min-h-full flex flex-col pt-16 pb-24 px-6 sm:px-12 max-w-4xl mx-auto items-center">
-          <div className="w-[80px] h-[80px] rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center mb-10 shadow-[0_0_40px_rgba(196,150,26,0.2)]"
+          <div className="w-[80px] h-[80px] rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center mb-10 shadow-[0_0_40px_rgba(201,169,110,0.20)]"
             style={{ animation: "float 4s ease-in-out infinite" }}>
             <span className="text-primary text-3xl">✦</span>
           </div>
@@ -467,8 +467,8 @@ export default function LeadIntake() {
           to   { opacity: 1; transform: translateX(0); }
         }
         @keyframes glowPulse {
-          0%, 100% { box-shadow: 0 0 20px rgba(196,150,26,0.15); }
-          50%       { box-shadow: 0 0 40px rgba(196,150,26,0.35); }
+          0%, 100% { box-shadow: 0 0 20px rgba(201,169,110,0.12); }
+          50%       { box-shadow: 0 0 40px rgba(201,169,110,0.35); }
         }
         @keyframes lineGrow {
           from { transform: scaleX(0); }
@@ -484,12 +484,12 @@ export default function LeadIntake() {
 
 // ── Section: What You Get ────────────────────────────────────────────────────
 const FEATURES = [
-  { icon: "◎", title: "Executive Summary", desc: "High-level overview of your AI transformation potential with key findings and recommended priorities.", color: "rgba(196,150,26,0.8)" },
-  { icon: "◉", title: "Company Snapshot", desc: "Deep analysis of your current digital maturity, tech stack assessment, and competitive positioning.", color: "rgba(180,130,20,0.8)" },
-  { icon: "⬡", title: "AI Opportunities", desc: "3–5 ranked, high-impact AI initiatives specific to your industry, role, and stated pain points.", color: "rgba(30,30,30,0.7)" },
-  { icon: "◈", title: "Quick Wins", desc: "30–60 day implementation roadmap with concrete steps your team can execute immediately.", color: "rgba(30,160,80,0.8)" },
-  { icon: "◫", title: "Risk Assessment", desc: "Honest readiness rating covering infrastructure gaps, data quality, and adoption barriers.", color: "rgba(196,150,26,0.8)" },
-  { icon: "◬", title: "ROI Projection", desc: "Clear 90-day milestone plan with quantified ROI estimates and measurable success metrics.", color: "rgba(200,40,40,0.8)" },
+  { icon: "◎", title: "Executive Summary", desc: "High-level overview of your AI transformation potential with key findings and recommended priorities.", color: "rgba(30,41,59,0.80)" },
+  { icon: "◉", title: "Company Snapshot", desc: "Deep analysis of your current digital maturity, tech stack assessment, and competitive positioning.", color: "rgba(30,41,59,0.80)" },
+  { icon: "⬡", title: "AI Opportunities", desc: "3–5 ranked, high-impact AI initiatives specific to your industry, role, and stated pain points.", color: "rgba(30,41,59,0.70)" },
+  { icon: "◈", title: "Quick Wins", desc: "30–60 day implementation roadmap with concrete steps your team can execute immediately.", color: "rgba(201,169,110,0.80)" },
+  { icon: "◫", title: "Risk Assessment", desc: "Honest readiness rating covering infrastructure gaps, data quality, and adoption barriers.", color: "rgba(30,41,59,0.80)" },
+  { icon: "◬", title: "ROI Projection", desc: "Clear 90-day milestone plan with quantified ROI estimates and measurable success metrics.", color: "rgba(180,30,30,0.80)" },
 ];
 
 function WhatYouGetSection({ onStart }: { onStart: () => void }) {
@@ -500,7 +500,7 @@ function WhatYouGetSection({ onStart }: { onStart: () => void }) {
         <span className="text-[10px] tracking-[4px] text-primary uppercase mb-4 block">What's Inside</span>
         <h2 className="font-serif italic text-[clamp(32px,4vw,56px)] leading-[1.15]">
           Your complete AI intelligence<br />
-          <span className="bg-gradient-to-r from-primary to-amber-500 text-transparent bg-clip-text">report — six sections deep.</span>
+          <span className="bg-gradient-to-r from-primary to-[#C9A96E] text-transparent bg-clip-text">report — six sections deep.</span>
         </h2>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -510,7 +510,7 @@ function WhatYouGetSection({ onStart }: { onStart: () => void }) {
       </div>
       <div className={`flex justify-center mt-16 transition-all duration-700 delay-500 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
         <button onClick={onStart}
-          className="border border-primary/40 hover:border-primary/70 text-primary hover:text-white text-[13px] uppercase tracking-[2px] h-[44px] px-[24px] rounded-full transition-all duration-300 hover:bg-primary hover:shadow-[0_0_20px_rgba(196,150,26,0.3)]">
+          className="border border-primary/40 hover:border-primary/70 text-primary hover:text-white text-[13px] uppercase tracking-[2px] h-[44px] px-[24px] rounded-full transition-all duration-300 hover:bg-primary hover:shadow-[0_0_20px_rgba(30,41,59,0.12)]">
           Generate Mine Now →
         </button>
       </div>
@@ -568,7 +568,7 @@ function HowItWorksSection() {
           {/* Connecting line */}
           <div className="hidden md:block absolute top-[28px] left-[calc(16.67%+24px)] right-[calc(16.67%+24px)] h-[1px]"
             style={{
-              background: "linear-gradient(90deg, rgba(196,150,26,0.5), rgba(196,150,26,0.4), rgba(0,0,0,0.3))",
+              background: "linear-gradient(90deg, rgba(30,41,59,0.18), rgba(201,169,110,0.40), rgba(0,0,0,0.3))",
               transformOrigin: "left",
               animation: visible ? "lineGrow 1.2s 0.4s ease both" : "none",
               transform: visible ? "scaleX(1)" : "scaleX(0)",
@@ -578,7 +578,7 @@ function HowItWorksSection() {
             <div key={s.num}
               className="flex flex-col items-center text-center md:items-start md:text-left transition-all duration-700"
               style={{ transitionDelay: `${i * 150}ms`, opacity: visible ? 1 : 0, transform: visible ? "translateY(0)" : "translateY(32px)" }}>
-              <div className="w-[56px] h-[56px] rounded-full border border-primary/30 bg-primary/5 flex items-center justify-center mb-6 text-primary text-xl shadow-[0_0_20px_rgba(196,150,26,0.2)] shrink-0"
+              <div className="w-[56px] h-[56px] rounded-full border border-primary/30 bg-primary/5 flex items-center justify-center mb-6 text-primary text-xl shadow-[0_0_20px_rgba(201,169,110,0.20)] shrink-0"
                 style={{ animation: visible ? `glowPulse 3s ${i * 0.5}s ease-in-out infinite` : "none" }}>
                 {s.icon}
               </div>
@@ -606,14 +606,14 @@ function StatsSection() {
   const { ref, visible } = useReveal<HTMLDivElement>();
   return (
     <section ref={ref} className="py-24 px-6 border-t border-black/[0.05]"
-      style={{ background: "radial-gradient(ellipse at center, rgba(196,150,26,0.04) 0%, transparent 70%)" }}>
+      style={{ background: "radial-gradient(ellipse at center, rgba(30,41,59,0.03) 0%, transparent 70%)" }}>
       <div className="max-w-4xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8">
         {STATS.map((s, i) => (
           <div key={s.label}
             className="flex flex-col items-center text-center transition-all duration-700"
             style={{ transitionDelay: `${i * 100}ms`, opacity: visible ? 1 : 0, transform: visible ? "translateY(0)" : "translateY(24px)" }}>
             <div className="font-serif text-[clamp(36px,5vw,56px)] text-transparent bg-clip-text mb-2"
-              style={{ backgroundImage: "linear-gradient(135deg, #C4961A, #E8B84B)" }}>
+              style={{ backgroundImage: "linear-gradient(135deg, #1E293B, #C9A96E)" }}>
               {visible ? <Counter to={s.to} suffix={s.suffix} /> : `0${s.suffix}`}
             </div>
             <span className="text-[11px] text-black/40 tracking-wider leading-snug">{s.label}</span>
@@ -631,13 +631,13 @@ function BottomCTA({ onStart }: { onStart: () => void }) {
     <section ref={ref} className="py-32 px-6 border-t border-black/[0.05]">
       <div className="max-w-3xl mx-auto flex flex-col items-center text-center"
         style={{ opacity: visible ? 1 : 0, transform: visible ? "translateY(0)" : "translateY(40px)", transition: "all 0.8s ease" }}>
-        <div className="w-[64px] h-[64px] rounded-[18px] border border-primary/30 bg-primary/5 flex items-center justify-center mb-8 shadow-[0_0_30px_rgba(196,150,26,0.2)]"
+        <div className="w-[64px] h-[64px] rounded-[18px] border border-primary/30 bg-primary/5 flex items-center justify-center mb-8 shadow-[0_0_30px_rgba(201,169,110,0.20)]"
           style={{ animation: "float 5s ease-in-out infinite" }}>
           <span className="font-serif text-2xl italic text-primary">M</span>
         </div>
         <h2 className="font-serif italic text-[clamp(32px,4.5vw,60px)] leading-[1.1] mb-6">
           Your AI opportunity<br />
-          <span className="bg-gradient-to-r from-primary to-amber-500 text-transparent bg-clip-text">
+          <span className="bg-gradient-to-r from-primary to-[#C9A96E] text-transparent bg-clip-text">
             is waiting.
           </span>
         </h2>
@@ -646,7 +646,7 @@ function BottomCTA({ onStart }: { onStart: () => void }) {
         </p>
         <button
           onClick={onStart}
-          className="bg-gradient-to-r from-primary to-amber-500 hover:from-primary/90 hover:to-amber-500 text-white font-medium text-[15px] h-[54px] px-[36px] rounded-full transition-all duration-300 hover:shadow-[0_0_40px_rgba(196,150,26,0.6)] hover:scale-105"
+          className="bg-gradient-to-r from-primary to-[#C9A96E] hover:from-primary/90 hover:to-[#C9A96E] text-white font-medium text-[15px] h-[54px] px-[36px] rounded-full transition-all duration-300 hover:shadow-[0_0_40px_rgba(30,41,59,0.20)] hover:scale-105"
         >
           Get Your Free Audit →
         </button>
